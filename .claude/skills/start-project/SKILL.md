@@ -20,8 +20,8 @@ The owner brings an idea, not a specification. Help them shape it: ask, propose,
 5. When the owner agrees with the spec, write the rest:
    - `CLAUDE.md`: title, goal, commands, "Do not build", project rules. Stay within the limit (`docs/meta/authoring.md`).
    - `docs/decisions.md`: each choice between alternatives as an `owner` entry with its reason.
-   - `docs/status.md`: milestone table from the stages, "Next" = plan M1.
+   - `docs/status.md`: milestone table from the stages, remove the "Project not started yet" line, "Next" = plan M1.
    - `docs/glossary.md`: domain terms that will become identifiers.
    - `README.md`: replace the template text with a short German project description.
-6. `npm run check` (it fails if `CLAUDE.md` still has placeholders after "Project not started yet" was removed from `docs/status.md`), commit, push.
+6. `npm run check` (fails if placeholders remain in `CLAUDE.md`), commit, push.
 7. Do not write code or scaffolding; that is M1. Tell the owner the next sentence: "Plane M1".

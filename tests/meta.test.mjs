@@ -115,5 +115,6 @@ test('a started project has no placeholders left in CLAUDE.md', () => {
   const isTemplate = JSON.parse(read('package.json')).name === 'kiprojektvorlage';
   const started = !read('docs/status.md').includes('Project not started yet');
   if (isTemplate || !started) return;
-  assert.doesNotMatch(read('CLAUDE.md'), /<[A-Z][^>`]*>/);
+  const text = read('CLAUDE.md').replace(/`[^`\n]*`/g, ''); // placeholders named as examples
+  assert.doesNotMatch(text, /<[^>\n]+>/);
 });
