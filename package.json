@@ -1,0 +1,10 @@
+{
+  "name": "kiprojektvorlage",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test:meta": "node --test tests/meta.test.mjs",
+    "check": "npm run test:meta"
+  }
+}
