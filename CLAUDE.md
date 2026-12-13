@@ -2,7 +2,7 @@
 
 ## Goal
 <One paragraph: what the product is, for whom, and its hard boundaries.>
-Product spec (written by the owner, authoritative): `docs/spec.md`.
+Product spec (German, worked out with the owner, authoritative): `docs/spec.md`.
 
 **Start every session by reading `docs/status.md`.** Read other docs only when the task needs them (doc map below).
 
@@ -18,6 +18,7 @@ npm run check    # everything that must be green before a commit (pre-commit hoo
 - Missing detail: make the smallest sensible assumption, record it in `docs/decisions.md` as `assumption`, continue. Ask only when a wrong guess would be expensive to undo.
 
 ## Workflow
+0. **Start** (once, while this file has `<placeholders>`): `/start-project` develops the idea with the owner and writes `docs/spec.md` and this file.
 1. **Plan** with the owner: `/plan-milestone` writes `plans/Mx-<name>.md`.
 2. **Implement** in a fresh session: `/implement-plan` (owner says "Setze `plans/Mx-….md` um"), no follow-up questions.
 3. **Close** every session: `/close-session` updates status and docs in the same commit as the code.
@@ -26,7 +27,7 @@ npm run check    # everything that must be green before a commit (pre-commit hoo
 - Every fact lives in exactly one place (schema, data layer, config); everything else references it.
 - Domain logic is pure (no UI, no clock, no randomness unless injected) and tested without a browser.
 - A rule that can be checked by a test or hook is enforced there, not only written here.
-- Language: everything Claude reads (this file, `docs/`, `plans/`, skills, code, commits) is English; UI and `README.md` are German. Terms: `docs/glossary.md`.
+- Language: everything Claude reads (this file, `docs/`, `plans/`, skills, code, commits) is English; UI, `README.md` and `docs/spec.md` are German. Terms: `docs/glossary.md`.
 - Do not build: <explicit list of what is out of scope>.
 
 ## Changing instructions or the process

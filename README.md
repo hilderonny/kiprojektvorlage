@@ -5,9 +5,8 @@ Vorlage für Softwareprojekte, die ein menschlicher Auftraggeber gemeinsam mit C
 ## Neues Projekt anlegen
 
 1. Auf GitHub „Use this template“ wählen und das neue Repository anlegen.
-2. In `CLAUDE.md` die Platzhalter `<…>` ersetzen (Ziel, Befehle, „Do not build“).
-3. `docs/spec.md` schreiben: Was soll entstehen, für wen, was ausdrücklich nicht.
-4. Erste Sitzung starten: „Plane M1“ (`/plan-milestone M1 <name>`).
+2. Erste Sitzung starten und die Idee in eigenen Worten beschreiben („Ich möchte … bauen“). Claude fragt nach, macht Vorschläge, strukturiert das Vorhaben und schreibt daraus `docs/spec.md` sowie die Platzhalter in `CLAUDE.md` (`/start-project`).
+3. Spezifikation lesen und freigeben, dann: „Plane M1“ (`/plan-milestone M1 <name>`).
 
 Voraussetzung: Node ≥ 22. `npm run check` prüft die Regeln der Vorlage und läuft vor jedem Commit sowie in GitHub Actions.
 
@@ -15,6 +14,7 @@ Voraussetzung: Node ≥ 22. `npm run check` prüft die Regeln der Vorlage und l�
 
 | Schritt | Auftraggeber sagt | Claude nutzt | Ergebnis |
 |---|---|---|---|
+| Starten (einmalig) | „Ich möchte … bauen“ | `/start-project` | `docs/spec.md`, ausgefüllte `CLAUDE.md`, Meilensteine |
 | Planen | „Plane M2: Export“ | `/plan-milestone` | `plans/M2-export.md` mit verbindlichen Entscheidungen |
 | Umsetzen (frische Sitzung) | „Setze `plans/M2-export.md` um“ | `/implement-plan` | Code, Tests, Doku, ohne Rückfragen |
 | Abschließen | „Schließe die Sitzung ab“ | `/close-session` | Status aktuell, geprüft, gepusht |
@@ -42,7 +42,7 @@ docs/meta/authoring.md    Regeln, wie Anweisungen für Claude geschrieben werden
 docs/meta/limits.json     Wortlimits und Pflichtdateien
 plans/                    ein Plan je Meilenstein, Vorlage in plans/README.md
 .claude/settings.json     Modell (Opus), Hooks
-.claude/skills/           plan-milestone, implement-plan, close-session, change-process
+.claude/skills/           start-project, plan-milestone, implement-plan, close-session, change-process
 .githooks/pre-commit      führt npm run check aus
 .github/workflows/        check (Deploy-Job mit `needs: check` ergänzen)
 tests/meta.test.mjs       prüft Limits, Verweise, Nummerierung, Planform
