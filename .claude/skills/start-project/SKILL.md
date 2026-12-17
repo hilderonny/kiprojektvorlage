@@ -16,12 +16,13 @@ The owner brings an idea, not a specification. Help them shape it: ask, propose,
    - **Data and platform:** where it runs, what is stored where, offline, devices.
    - **Technology:** propose one stack with reasons and its cost in complexity; the owner confirms.
    - **Stages:** milestones that each end in something usable; M1 is the smallest runnable skeleton.
-4. Contribute, do not only record: name contradictions, risks and simpler alternatives, give a recommendation. After each round write the result into `docs/spec.md` (German, its headings) straight away, so nothing lives only in the conversation, and show the owner a summary of a few lines.
+4. Contribute, not only record: name contradictions, risks and simpler alternatives, give a recommendation. After each round write the result into `docs/spec.md` (German, its headings), so nothing lives only in the conversation, and show the owner a summary of a few lines.
 5. When the owner agrees with the spec, write the rest:
    - `CLAUDE.md`: title, goal, commands, "Do not build", project rules. Stay within the limit (`docs/meta/authoring.md`).
    - `docs/decisions/`: one `accepted` file per choice, with context, reason and rejected alternatives; index row.
    - `docs/status.md`: milestone table from the stages, remove the "Project not started yet" line, "Next" = plan M1.
    - `docs/glossary.md`: domain terms that will become identifiers.
-   - `README.md`: replace the template text with a short German project description.
+   - `README.md`: short German project description instead of the template text.
+   - `package.json`: project `name`.
 6. `npm run check` (fails if placeholders remain in `CLAUDE.md`), commit, push.
 7. Do not write code or scaffolding; that is M1. Tell the owner the next sentence: "Plane M1".
