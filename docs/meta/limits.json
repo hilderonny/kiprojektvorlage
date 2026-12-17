@@ -2,7 +2,8 @@
   "words": {
     "CLAUDE.md": 400,
     "docs/status.md": 300,
-    "docs/decisions.md": 1200,
+    "docs/decisions/README.md": 1500,
+    "docs/decisions/*.md": 600,
     "docs/architecture/*.md": 800,
     "docs/meta/authoring.md": 600,
     "plans/README.md": 400,
@@ -13,7 +14,7 @@
     "README.md",
     "docs/spec.md",
     "docs/status.md",
-    "docs/decisions.md",
+    "docs/decisions/README.md",
     "docs/archive.md",
     "docs/glossary.md",
     "docs/architecture/README.md",

@@ -19,7 +19,7 @@ The owner brings an idea, not a specification. Help them shape it: ask, propose,
 4. Contribute, do not only record: name contradictions, risks and simpler alternatives, give a recommendation. After each round write the result into `docs/spec.md` (German, its headings) straight away, so nothing lives only in the conversation, and show the owner a summary of a few lines.
 5. When the owner agrees with the spec, write the rest:
    - `CLAUDE.md`: title, goal, commands, "Do not build", project rules. Stay within the limit (`docs/meta/authoring.md`).
-   - `docs/decisions.md`: each choice between alternatives as an `owner` entry with its reason.
+   - `docs/decisions/`: one `accepted` file per choice, with context, reason and rejected alternatives; index row.
    - `docs/status.md`: milestone table from the stages, remove the "Project not started yet" line, "Next" = plan M1.
    - `docs/glossary.md`: domain terms that will become identifiers.
    - `README.md`: replace the template text with a short German project description.

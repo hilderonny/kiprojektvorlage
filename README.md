@@ -22,7 +22,7 @@ Voraussetzung: Node ≥ 22. `npm run check` prüft die Regeln der Vorlage und l�
 
 Grundsätze:
 
-- **Der Auftraggeber entscheidet, Claude setzt um.** Entscheidungen stehen nummeriert in `docs/decisions.md` und gelten, bis eine neue sie ersetzt. Fehlt ein Detail, trifft Claude eine Annahme und notiert sie dort.
+- **Der Auftraggeber entscheidet, Claude setzt um.** Jede Entscheidung steht als eigene Datei mit Kontext, Begründung und verworfenen Alternativen in `docs/decisions/` und gilt, bis eine neue sie ersetzt. Fehlt ein Detail, trifft Claude eine Annahme und legt sie dort mit Status `assumption` ab.
 - **Jede Sitzung beginnt frisch.** Was die nächste Sitzung wissen muss, steht in `docs/status.md`, nicht im Gesprächsverlauf.
 - **Kurze Pflichtlektüre.** `CLAUDE.md` und `docs/status.md` haben Wortlimits; alles Weitere wird nur bei Bedarf gelesen.
 - **Regeln werden geprüft, nicht nur beschrieben.** Was sich maschinell prüfen lässt, steht als Test in `tests/`.
@@ -34,7 +34,7 @@ Grundsätze:
 CLAUDE.md                 Ziel, Befehle, harte Regeln, Doku-Karte (≤ 400 Wörter)
 docs/spec.md              fachliche Vorgabe des Auftraggebers
 docs/status.md            Stand und nächster Schritt (≤ 300 Wörter)
-docs/decisions.md         Entscheidungen und Annahmen, nur anhängen
+docs/decisions/           eine Datei je Entscheidung/Annahme + Index (README.md)
 docs/architecture/        Index + eine Datei je Thema
 docs/glossary.md          Fachbegriff ↔ Bezeichner
 docs/archive.md           Erledigtes, keine Pflichtlektüre

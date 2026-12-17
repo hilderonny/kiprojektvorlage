@@ -1,6 +1,6 @@
 # Authoring rules for instructions
 
-Template version: 1 (source: `hilderonny/kiprojektvorlage`). Project-specific deviations are recorded in `docs/decisions.md`, not by rewriting this file silently.
+Template version: 2 (source: `hilderonny/kiprojektvorlage`). Project-specific deviations are recorded in `docs/decisions/`, not by rewriting this file silently.
 
 These rules govern everything written **for Claude**: `CLAUDE.md`, `docs/`, `plans/`, `.claude/`.
 
@@ -17,7 +17,7 @@ Every word that is always loaded is paid for in every session. Put each rule at 
 | Content | Place |
 |---|---|
 | Current state, next step, open questions | `docs/status.md` |
-| Decisions and assumptions (log) | `docs/decisions.md` |
+| Decisions and assumptions | one file each in `docs/decisions/`, format and index in its `README.md` |
 | Structure, data model, mechanisms | one topic file in `docs/architecture/` |
 | Finished milestone detail, history | `docs/archive.md` |
 | Work order for one milestone | `plans/Mx-<name>.md` |
@@ -31,7 +31,7 @@ Limits (words per file) are data in `docs/meta/limits.json`; `tests/meta.test.mj
 - Over the limit → shorten, split or move content to a lower tier. **Never raise a limit to make the check pass.**
 - Raising a limit is a process change (section 6) and needs the owner's decision.
 - `docs/status.md` over the limit → move finished detail to `docs/archive.md`.
-- `docs/decisions.md` over the limit → move the oldest entries whose content is now fully expressed in spec, architecture docs or tests to `docs/archive.md`. Keep their numbers.
+- A decision file over the limit → split it into two decisions; the index over the limit → shorten titles. Decisions are never moved to the archive: their files are only read on demand.
 
 ## 4. Architecture docs
 - `docs/architecture/README.md` is an index only: one line per topic file saying when to read it.
@@ -50,7 +50,7 @@ Limits (words per file) are data in `docs/meta/limits.json`; `tests/meta.test.mj
 Use `/change-process`. In short:
 
 1. The owner decides (or approves Claude's proposal). No decision → no change.
-2. Append the decision to `docs/decisions.md`.
+2. Add the decision as a new file in `docs/decisions/` and to its index.
 3. In the **same commit** update every affected place: `CLAUDE.md`, this file, `limits.json`, tests, hooks, skills, `plans/README.md`.
 4. Prefer adding a test or hook over adding a sentence.
 5. Remove the rule that was replaced; never leave two rules that contradict each other.

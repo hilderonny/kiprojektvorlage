@@ -14,8 +14,8 @@ npm run check    # everything that must be green before a commit (pre-commit hoo
 
 ## Roles
 - The owner decides goals, scope and everything users see. Claude proposes and implements.
-- A decision recorded in `docs/decisions.md` is binding. Do not renegotiate it while implementing.
-- Missing detail: make the smallest sensible assumption, record it in `docs/decisions.md` as `assumption`, continue. Ask only when a wrong guess would be expensive to undo.
+- An accepted decision in `docs/decisions/` is binding. Do not renegotiate it while implementing.
+- Missing detail: make the smallest sensible assumption, record it as a decision file with status `assumption` (`docs/decisions/README.md`), continue. Ask only when a wrong guess would be expensive to undo.
 
 ## Workflow
 0. **Start** (once, while this file has `<placeholders>`): `/start-project` develops the idea with the owner and writes `docs/spec.md` and this file.
@@ -37,7 +37,7 @@ Before editing this file, `docs/meta/`, `plans/README.md` or `.claude/`: read `d
 | Question | File |
 |---|---|
 | What is done, what is next | `docs/status.md` |
-| What was decided and assumed | `docs/decisions.md` |
+| What was decided and assumed | `docs/decisions/README.md` (index, then one file) |
 | How the code is organised | `docs/architecture/README.md` (index, then one topic file) |
 | German term ↔ identifier | `docs/glossary.md` |
 | How a plan must look | `plans/README.md` |
