@@ -37,12 +37,18 @@ test('required files exist', () => {
 });
 
 test('files stay within their word limits (never raise a limit to pass, see authoring.md)', () => {
-  const tooLong = [];
+  // A file matched by several patterns gets the limit of its exact path, else of the last matching pattern.
+  const limitOf = new Map();
   for (const [pattern, limit] of Object.entries(limits.words)) {
     for (const file of match(pattern, files)) {
-      const count = words(read(file));
-      if (count > limit) tooLong.push(`${file}: ${count} words, limit ${limit}`);
+      if (pattern.includes('*') && limits.words[file] !== undefined) continue;
+      limitOf.set(file, limit);
     }
+  }
+  const tooLong = [];
+  for (const [file, limit] of limitOf) {
+    const count = words(read(file));
+    if (count > limit) tooLong.push(`${file}: ${count} words, limit ${limit}`);
   }
   assert.deepEqual(tooLong, []);
 });
@@ -139,9 +145,7 @@ test('.claude/settings.json is valid JSON', () => {
 });
 
 test('a started project has no placeholders left in CLAUDE.md', () => {
-  const isTemplate = JSON.parse(read('package.json')).name === 'kiprojektvorlage';
-  const started = !read('docs/status.md').includes('Project not started yet');
-  if (isTemplate || !started) return;
+  if (read('docs/status.md').includes('Project not started yet')) return;
   const text = read('CLAUDE.md').replace(/`[^`\n]*`/g, ''); // placeholders named as examples
   assert.doesNotMatch(text, /<[^>\n]+>/);
 });

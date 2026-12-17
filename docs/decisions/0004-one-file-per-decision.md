@@ -4,7 +4,7 @@
 - **Date:** 2026-12-17
 
 ## Context
-Decisions were one-line entries in `docs/decisions.md`. In real projects (e.g. `ki-display`) the reasons and rejected alternatives were what later sessions needed most, to avoid reopening settled questions.
+Decisions were one-line entries in `docs/decisions.md`. In real projects the reasons and rejected alternatives were what later sessions needed most, to avoid reopening settled questions.
 
 ## Decision
 `docs/decisions/NNNN-short-title.md` per decision with Status, Date, Context, Decision, Rationale, Alternatives; `docs/decisions/README.md` holds the format and an index. Status `accepted` (owner) or `assumption` (Claude). Replaces the one-line log of `docs/decisions.md`.
