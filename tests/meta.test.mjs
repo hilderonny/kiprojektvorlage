@@ -65,13 +65,40 @@ test('CLAUDE.md carries no status', () => {
   assert.doesNotMatch(read('CLAUDE.md'), /✔|\(planned\)|## Status/i);
 });
 
-test('decisions are numbered D1, D2, … without gaps or duplicates', () => {
-  const text = read('docs/decisions.md') + read('docs/archive.md');
-  const numbers = [...text.matchAll(/^- D(\d+) /gm)].map((m) => Number(m[1])).sort((a, b) => a - b);
+const decisionFiles = match('docs/decisions/*.md', files).filter((f) => /\/\d{4}-[a-z0-9-]+\.md$/.test(f));
+
+test('decision files are numbered 0001, 0002, … without gaps or duplicates', () => {
+  const numbers = decisionFiles.map((f) => Number(f.match(/(\d{4})-/)[1])).sort((a, b) => a - b);
   assert.deepEqual(
     numbers,
     numbers.map((_, index) => index + 1),
   );
+});
+
+test('decision files have status, date and all sections', () => {
+  const problems = [];
+  for (const file of decisionFiles) {
+    const text = read(file);
+    if (!/^- \*\*Status:\*\* (accepted|assumption|superseded by \d{4})/m.test(text)) problems.push(`${file}: status`);
+    if (!/^- \*\*Date:\*\* \d{4}-\d{2}-\d{2}/m.test(text)) problems.push(`${file}: date`);
+    for (const heading of ['## Context', '## Decision', '## Rationale', '## Alternatives']) {
+      if (!text.includes(heading)) problems.push(`${file}: missing "${heading}"`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('decision index lists every decision once with its current status', () => {
+  const index = read('docs/decisions/README.md');
+  const rows = [...index.matchAll(/^\| *\[\d{4}\]\(([^)]+)\) *\|[^|]*\| *([^|]+?) *\|/gm)];
+  assert.deepEqual(
+    rows.map((m) => `docs/decisions/${m[1]}`).sort(),
+    [...decisionFiles].sort(),
+  );
+  for (const [, link, status] of rows) {
+    const actual = read(`docs/decisions/${link}`).match(/^- \*\*Status:\*\* ([^\n(]+)/m)?.[1].trim();
+    assert.ok(actual?.startsWith(status.split(',')[0].trim()), `${link}: index "${status}", file "${actual}"`);
+  }
 });
 
 test('every milestone appears once in the status table and its plan exists', () => {
