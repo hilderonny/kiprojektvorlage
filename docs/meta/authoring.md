@@ -1,6 +1,6 @@
 # Authoring rules for instructions
 
-Template version: 2 (source: `hilderonny/kiprojektvorlage`). Project-specific deviations are recorded in `docs/decisions/`, not by rewriting this file silently.
+Template version: 3 (source: `hilderonny/kiprojektvorlage`). Project-specific deviations are recorded in `docs/decisions/`, not by rewriting this file silently.
 
 These rules govern everything written **for Claude**: `CLAUDE.md`, `docs/`, `plans/`, `.claude/`.
 
@@ -16,14 +16,17 @@ Every word that is always loaded is paid for in every session. Put each rule at 
 ## 2. What goes where
 | Content | Place |
 |---|---|
-| Current state, next step, open questions | `docs/status.md` |
+| Current state; milestone table as the only work list (0005) | `docs/status.md` |
+| Process insights for the template (0006) | `docs/lessons-learned.md` |
+| Approved mockups (0010) | `plans/Mx-mockups/` |
+| Claude project memory (0011) | pointers only |
 | Decisions and assumptions | one file each in `docs/decisions/`, format and index in its `README.md` |
 | Structure, data model, mechanisms | one topic file in `docs/architecture/` |
 | Finished milestone detail, history | `docs/archive.md` |
 | Work order for one milestone | `plans/Mx-<name>.md` |
-| Product requirements | `docs/spec.md` (German; written with the owner by `/start-project`, afterwards changed only on the owner's request) |
+| Product requirements | `docs/spec.md` (German; written by `/start-project`, then changed only on the owner's request) |
 
-Never put status, history or milestone lists into `CLAUDE.md`.
+Never put status, history or milestone lists into `CLAUDE.md`. Nothing binding lives only in Claude's project files.
 
 ## 3. Size limits
 Limits (words per file) are data in `docs/meta/limits.json`; `tests/meta.test.mjs` enforces them.

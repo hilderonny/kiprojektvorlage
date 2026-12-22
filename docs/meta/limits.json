@@ -7,7 +7,8 @@
     "docs/architecture/*.md": 800,
     "docs/meta/authoring.md": 600,
     "plans/README.md": 400,
-    ".claude/skills/*/SKILL.md": 400
+    ".claude/skills/*/SKILL.md": 400,
+    "docs/lessons-learned.md": 800
   },
   "required": [
     "CLAUDE.md",
@@ -15,6 +16,7 @@
     "docs/spec.md",
     "docs/status.md",
     "docs/decisions/README.md",
+    "docs/lessons-learned.md",
     "docs/archive.md",
     "docs/glossary.md",
     "docs/architecture/README.md",
