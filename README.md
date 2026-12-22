@@ -26,7 +26,7 @@ Node.js, Git und Tests laufen in Claudes eigener Umgebung; auf deinem Rechner br
 1. **Repository anlegen:** Auf GitHub bei dieser Vorlage „Use this template“ wählen und dem neuen Repository einen Namen geben.
 2. **Claude-Projekt anlegen** und das neue Repository in den Projekteinstellungen hinzufügen.
 3. **Im Projekt-Chat die Idee erzählen**, in eigenen Worten:
-   > Ich möchte … bauen. Lass uns das Projekt mit `/start-project` aufsetzen.
+   > Ich möchte … bauen.
 
    Claude geht mit dir Zweck, Funktionen, Abgrenzung, Plattform, Technik und Ausbaustufen durch – eine Runde nach der anderen, mit Vorschlägen, sodass kurze Antworten genügen. Dabei fragt es auch, ob das Projekt auf GitHub Pages veröffentlicht wird und ob Claude direkt auf `main` oder über Pull Requests arbeiten soll.
 4. **Spezifikation lesen und freigeben.** Claude zeigt dir eine Zusammenfassung; Änderungswünsche sagst du einfach im Chat.
