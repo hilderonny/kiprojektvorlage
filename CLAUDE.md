@@ -4,7 +4,7 @@
 <One paragraph: what the product is, for whom, and its hard boundaries.>
 Product spec (German, worked out with the owner, authoritative): `docs/spec.md`.
 
-**Start every session by reading `docs/status.md`.** Read other docs only when the task needs them (doc map below).
+**Start every session by reading `docs/status.md`.** Read other docs only when needed (doc map).
 
 ## Commands
 ```
@@ -13,15 +13,19 @@ npm run check    # everything that must be green before a commit (pre-commit hoo
 <Add project commands here: dev server, build, tests.>
 
 ## Roles
-- The owner decides goals, scope and everything users see. Claude proposes and implements.
-- An accepted decision in `docs/decisions/` is binding. Do not renegotiate it while implementing.
-- Missing detail: make the smallest sensible assumption, record it as a decision file with status `assumption` (`docs/decisions/README.md`), continue. Ask only when a wrong guess would be expensive to undo.
+- The owner decides goals, scope and everything users see; Claude proposes and implements.
+- Accepted decisions in `docs/decisions/` are binding while implementing.
+- Missing detail: make the smallest sensible assumption, record it as `assumption` (`docs/decisions/README.md`), continue. Ask only if a wrong guess is costly to undo.
 
 ## Workflow
 0. **Start** (once, while this file has `<placeholders>`): `/start-project` develops the idea with the owner and writes `docs/spec.md` and this file.
 1. **Plan** with the owner: `/plan-milestone` writes `plans/Mx-<name>.md`.
-2. **Implement** in a fresh session: `/implement-plan` (owner says "Setze `plans/Mx-….md` um"), no follow-up questions.
-3. **Close** every session: `/close-session` updates status and docs in the same commit as the code.
+2. **Implement**: `/implement-plan` (owner: "Setze `plans/Mx-….md` um"), no follow-up questions.
+3. **Close** every session: `/close-session` updates status and docs in the code's commit.
+4. **Lessons learned** (`LL`, always last): process insights go to `docs/lessons-learned.md` as they come up.
+
+One session per milestone; subagents only for the milestone-end review and broad research (0007).
+<Branching line from `/start-project` (0009).>
 
 ## Rules
 - Every fact lives in exactly one place (schema, data layer, config); everything else references it.
